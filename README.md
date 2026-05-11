@@ -25,7 +25,7 @@ This repo is the **release distribution** for `rcperd`. The daemon source lives 
 | --- | --- |
 | **Connected (edge.rcperformance.shop)** | Live tunnel status. Click to copy the host. |
 | **Sessions: N / Samples: X/s** | What the daemon's processing right now. |
-| **Device** | Pick a backend: in-process mock (`mem-bus`), the simulated ECU (`sim:logger`, `sim:pcmflash_NN`), or any J2534 cable plugged in. |
+| **Device** | Pick a backend: in-process mock (`mem-bus`), the simulated ECU (`sim:logger`, `sim:flash_NN`), or any J2534 cable plugged in. |
 | **Show Logs** | Opens a live log window. Use this for "what's it doing?" debugging. |
 | **Onboarding > Copy operator command** | Puts a ready-to-paste `rcper log --device remote:... --spki-pin … --bearer-token …` on your clipboard. |
 | **Updates** | Shows "Up-to-date" or "Update available: vX.Y.Z" — click to grab the new MSI. |

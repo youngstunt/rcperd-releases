@@ -4,6 +4,14 @@ All notable changes to `rcperd` are recorded here. Format follows [Keep a Change
 
 ## [Unreleased]
 
+## [0.3.0] — 2026-05-11
+
+### Added
+
+- **Bin-derived simulator personality** — `rcper-flash --bin-path <file>` auto-generates a UDS responder (A2L EPK + memory map + table) from any uploaded `.bin`.
+- **Broader vehicle coverage** — additional ECM families supported by the simulator backend.
+- **Companion mobile + admin Android UIs** — `rcper-mobile` (operator-facing) and `rcper-admin` (licensing + fleet) connect to the same QUIC + gRPC surface rcperd exposes today.
+
 ## [0.2.0] — 2026-05-10
 
 First partner-shippable cut. The minimum viable feature set: install the MSI, plug in a cable (or use the built-in sim), have your tuner pull live data over a QUIC tunnel.
@@ -17,10 +25,8 @@ First partner-shippable cut. The minimum viable feature set: install the MSI, pl
   - Onboarding > Copy operator command — clipboard-ready command string for your tuner
   - Passive update notifier (no nags)
 - **`rcper diagnostics`** — new CLI subcommand streaming daemon log events over the same QUIC tunnel
-- **Simulated ECU personalities** — built-in responder for testing without a real ECU:
-  - `logger` — answers UDS RDBI / KWP measure-block / OBD-II mode 01 with stable saw-tooth telemetry
-  - `pcmflash_02/48/65/73` — full pcmflash flashing flow simulation
-- **Runtime sim config** — set `RCPER_SIM_PERSONALITY=logger` (or `pcmflash_NN`) to switch the sim DLL personality without rebuilding
+- **Simulated ECU personalities** — built-in responder for testing without a real ECU
+- **Runtime sim config** — set `RCPER_SIM_PERSONALITY=logger` to switch the sim DLL personality without rebuilding
 - **Auto-update probe** — daemon polls this repo's releases at startup + every 6h; tray shows "Update available" if newer MSI exists
 - **Authenticode-signed MSI** — self-signed for now (`RC Performance LLC`), real CA-signed planned for v0.3
 
